@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Verse For You — Dedicate a Bible verse for $1</title>
+<meta name="description" content="Pay $1 to dedicate a Bible verse to someone you love. Their name and verse appear on a public wall you can share with them. A Christmas keepsake, not a donation.">
+<meta property="og:title" content="A Verse For You — Dedicate a Bible verse for $1">
+<meta property="og:description" content="Choose a verse, name the person, and leave a small keepsake on the wall. Share the card with them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simpbros.github.io/a-verse-for-you/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Verse For You — Dedicate a Bible verse for $1">
+<meta name="twitter:description" content="Choose a verse, name the person, and leave a small keepsake on the wall.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%237a3030'/><text y='.78em' x='50%' text-anchor='middle' font-size='70' fill='%23f6efe4'>✝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="verses.js"></script>
+</head>
+<body>
+<div class="season" id="season" hidden>Christmas dedications are open — give a verse this December.</div>
+<header class="hero wrap">
+  <span class="kicker">A Verse For You</span>
+  <h1>Dedicate a verse<br><em>to someone you love.</em></h1>
+  <p class="sub">Pay $1, choose a Bible verse, and put their name on this wall. Then share the card with them — “Someone dedicated Psalm 23:1 to you.” A small keepsake, offered in their name.</p>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sDed">0</b><span>dedications</span></div>
+    <div class="stat"><b id="sPeople">0</b><span>people honored</span></div>
+    <div class="stat" id="statSeason"><b id="sSeason">0</b><span id="sSeasonLbl">this Christmas</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="give" class="give">
+    <div class="formcard">
+      <h2>Dedicate a verse · $1</h2>
+      <p class="legend">Every dedication is reviewed before it appears. Scripture is from the Berean Standard Bible (BSB).</p>
+      <label for="honoree">In honor of / for</label>
+      <input id="honoree" type="text" maxlength="30" placeholder="Their name" autocomplete="off" aria-describedby="honoreeHint">
+      <div class="hint" id="honoreeHint">Up to 30 characters. First names or a short nickname work best.</div>
+
+      <label for="verse">Choose a verse</label>
+      <select id="verse"></select>
+
+      <label for="note">A short note <span class="opt">(optional)</span></label>
+      <textarea id="note" maxlength="80" rows="2" placeholder="I thought of you when I read this."></textarea>
+      <div class="hint"><span id="noteCount">0</span>/80</div>
+
+      <label for="qty">How many dedications?</label>
+      <div class="qtyrow">
+        <button type="button" class="qtybtn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+        <input id="qty" type="number" min="1" max="25" value="1" inputmode="numeric">
+        <button type="button" class="qtybtn" id="qtyPlus" aria-label="Increase quantity">+</button>
+        <span class="hint" id="qtyHint">$1 each. Same person, same verse.</span>
+      </div>
+
+      <a id="buy" class="btn" href="#give" rel="noopener">Opens soon · $1</a>
+      <div class="fine">Secure checkout by Stripe. Dedications go up after a quick review, usually within about 15 minutes. This is a novelty keepsake, not a donation or a charity, and payments are non-refundable.</div>
+    </div>
+
+    <aside class="preview-pane" aria-live="polite">
+      <div class="legend">Preview of the card you’ll share</div>
+      <article class="card preview" id="liveCard"></article>
+    </aside>
+  </section>
+
+  <section id="wall">
+    <div class="walltools">
+      <div>
+        <h2>The Wall</h2>
+        <div class="legend">A quiet wall of verses, offered in someone’s name. Newest first.</div>
+      </div>
+      <input id="find" type="search" placeholder="Find a name or verse…" aria-label="Find a name or verse">
+    </div>
+    <div class="cards" id="cards"><div class="empty">The wall is waiting. Be the first to dedicate a verse.</div></div>
+    <div class="more"><button class="morebtn" id="moreBtn" type="button" hidden></button></div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>What do I get for $1?</summary><p>A public dedication: their name, the verse you chose (full text from the Berean Standard Bible), and an optional short note, shown as a card on this wall. You also get a shareable link and image so you can send it to them — for example, “Someone dedicated Psalm 23:1 to you.” It’s a novelty and a keepsake. That’s it.</p></details>
+    <details><summary>Is this a donation or a charity?</summary><p>No. This is not a donation, not a ministry, and not a charity, and nothing is tax-deductible. You’re buying a keepsake: a verse dedicated in someone’s name on a website.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Payments are non-refundable. If a dedication can’t go up because it breaks the rules below, you can email us a new name, verse (from our list), or note to use instead.</p></details>
+    <details><summary>When does it show up?</summary><p>Usually within about 15 minutes, after a quick review. We’ll put up only dedications that follow the rules.</p></details>
+    <details><summary>What isn’t allowed?</summary><p>No profanity, slurs or hate, no links or web addresses, no @handles or promo, and no pretending to be someone you’re not. We also don’t allow hateful or mocking use of Scripture — this wall is for honoring someone, not for punching down. We decide what goes up, and we may edit or remove any dedication.</p></details>
+    <details><summary>Can I dedicate more than one?</summary><p>Yes. Raise the quantity to place the same verse for the same person more than once (they appear as one card, and each one counts). To honor someone else, check out again with a new name.</p></details>
+    <details><summary>Which Bible translation is this?</summary><p>The Berean Standard Bible (BSB), which has been dedicated to the public domain. We cite it as BSB on every card.</p></details>
+    <details><summary>Will the wall stay up forever?</summary><p>That’s the plan, but it’s a website and we can’t promise forever. Full rules are in the <a href="terms.html">Terms</a>.</p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div id="contactLine" hidden>Questions? <a id="contact" href="#">Email us</a> · <a href="terms.html">Terms</a></div>
+  <div id="termsOnly">Questions? See the <a href="terms.html">Terms</a>.</div>
+  <div style="margin-top:6px">A Verse For You is a novelty and a keepsake. Not a donation, not a charity. All payments are non-refundable.</div>
+  <div style="margin-top:6px">Scripture quotations are from the Berean Standard Bible (BSB), public domain.</div>
+</footer>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close" id="shareClose" type="button" aria-label="Close">×</button>
+    <h2 id="shareTitle">Share this dedication</h2>
+    <p class="legend" id="shareLead"></p>
+    <img id="shareImg" alt="Shareable dedication card" width="540" height="675">
+    <div class="share" id="shareBtns"></div>
+  </div>
+</div>
+
+<script src="wall.js"></script>
+</body>
+</html>
